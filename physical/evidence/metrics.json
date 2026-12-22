@@ -1,0 +1,39 @@
+{
+  "top": "HADES_CONNECTED",
+  "width_um": 92.915,
+  "height_um": 55.85,
+  "envelope_um2": 5189.30275,
+  "macro_um2": {
+    "RAIL_SENSOR": 1147.6836,
+    "RAIL_GUARD": 1358.4046,
+    "serial": 1815.65995
+  },
+  "connectivity": {
+    "pins": 83,
+    "before": 288,
+    "after": 282
+  },
+  "timing_ns": {
+    "setup_slack": 115.4784,
+    "hold_slack": 1.4252,
+    "clock_to_grant": 3.0085
+  },
+  "drc_categories": 687,
+  "drc_markers": 0,
+  "deck_sha256": {
+    "drc": "1da08a5cefb3bb42caecf72397a23be67d7b03318501453ebc322297811fe14f",
+    "lvs": "e63cf0e288c5d0c10c7528f12d28871eb29c8334f63e1581de2b0719caae5ded"
+  },
+  "sha256": {
+    "rtl/paced.sv": "dd6e4fa571dd362a6d93fb33a194cbf22f22638b8435b20439111cc798027a98",
+    "physical/controller.v": "66beb2a794274c83e031f9abe03ffa7790325f0869f28e84056b6ee80f250fa6",
+    "physical/connected.gds": "cba96cdd7247ff8b2e0e911dfaa09229a48f149e30630051fec14ea83394658c",
+    "physical/synth.ys": "8164689de8b0d59f0cec6c52e0785c02cfbc485f301324cbfd92226063d65689",
+    "physical/icg.sv": "7e0a638405f2012fb94ccb5e7d2232c16349f6c6565e4887fdb182f459a351e0",
+    "physical/timing.tcl": "e3a0c84818ee47bd9a81d7aaab4c7ea113fc16445d14c4f33ce129c0ccc03a67",
+    "physical/evidence/controller.def.gz": "c8d8ad2e0ce172962dc98ef65d6e7df161dc7fc6c372851d6eeb34d06787b41d",
+    "physical/evidence/controller.spef.gz": "3b91c561811dc6c642de47069ffe86d953fb58d0ef6e7bb4e5587534ef75ea5b",
+    "physical/evidence/guard.cir": "98aa8704f2dbbf7b5e906d1addb9bd3cfc5db47a189d79d9733324cd6c488cea",
+    "physical/evidence/sensor.cir": "8f518f9405be674711c634ca964fbf80af1aa44504153f56c24a843418ec2e39"
+  }
+}

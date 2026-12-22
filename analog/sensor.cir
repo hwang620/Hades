@@ -1,0 +1,61 @@
+Hades | continuous GF180 analog input stage
+.include design.ngspice
+.param sw_stat_global=0 sw_stat_mismatch=0
+.lib sm141064.ngspice typical
+.temp 25
+.option num_threads=1 method=gear reltol=1e-5 abstol=1e-14
+* Four identical branches tied to BUS. Source and drain use drawn junctions.
+* One minimum switch and one sensing device per unit. M is parallel count.
+.subckt slice sum gate enable units=1
+Ms sum enable d 0 nmos_3p3 w=.22u l=.28u m={units} AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+M1 d gate 0 0 nmos_3p3 w=.22u l=49u m={units} AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+.ends
+
+.subckt bank src sum bias b2
+Rin src gate 2013.3Meg
+Roff gate bias 236.7Meg
+Cff src gate 820f
+Cpad gate bias 6.8p
+X4 sum gate b2 slice units=4
+.ends
+
+X0 v0 sum off d3 bank
+X1 v1 sum off d3 bank
+X2 v2 sum off d3 bank
+X3 v3 sum off d3 bank
+Voff off 0 0.45
+
+Vhi hi 0 1.30
+Rsum hi sum 12Meg
+* NMOS input pair, active load and current-starved inverter.
+Vdd dd 0 1.80
+Rbn dd bn 60Meg
+Xbn bn bn 0 0 nmos_3p3 w=.22u l=.56u AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+Xt t bn 0 0 nmos_3p3 w=0.88u l=.56u AS=0.5808P AD=0.5808P PS=3.08U PD=3.08U
+Xna p sum t 0 nmos_3p3 w=.22u l=.28u AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+Xnb m ref t 0 nmos_3p3 w=.22u l=.28u AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+Xpa p p dd dd pmos_3p3 w=.22u l=.28u AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+Xpb m p dd dd pmos_3p3 w=.22u l=.28u AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+Xns s bn 0 0 nmos_3p3 w=1.2u l=.56u AS=0.792P AD=0.792P PS=3.72U PD=3.72U
+Xni x m s 0 nmos_3p3 w=.22u l=.28u AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+Xpi x m dd dd pmos_3p3 w=.22u l=.28u AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+Rfb x p 2800Meg
+* Buffered cross-coupled level translator to 3.3 V logic.
+Vlogic d3 0 3.3
+Xip xb x dd dd pmos_3p3 w=.22u l=1.0u AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+Xin xb x 0 0 nmos_3p3 w=.22u l=1.0u AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+Xop xc xb dd dd pmos_3p3 w=.22u l=.28u AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+Xon xc xb 0 0 nmos_3p3 w=.22u l=.28u AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+Xna3 y xc 0 0 nmos_3p3 w=.22u l=.28u AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+Xup xd xc dd dd pmos_3p3 w=.22u l=.28u AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+Xun xd xc 0 0 nmos_3p3 w=.22u l=.28u AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+Xnb3 ready xd 0 0 nmos_3p3 w=.22u l=.28u AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+Xpa3 y ready d3 d3 pmos_3p3 w=.22u l=1.5u AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+Xpb3 ready y d3 d3 pmos_3p3 w=.22u l=1.5u AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+Cout ready 0 100f
+Vb0 v0 0 @BUS@
+Vb1 v1 v0 0
+Vb2 v2 v0 0
+Vb3 v3 v0 0
+Vref tap 0 @TAP@
+Rtap tap ref 22500000.0

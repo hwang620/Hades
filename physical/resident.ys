@@ -1,0 +1,15 @@
+# Map the controller and the recurring wrapper together. This has no routing.
+read_liberty -lib -ignore_miss_func build/deps/gf180.lib
+read_verilog -sv rtl/paced.sv rtl/resident.sv
+synth -top resident -flatten -noabc
+delete t:$scopeinfo
+clockgate -pos gf180mcu_fd_sc_mcu7t5v0__icgtp_1 E:CLK:Q -tie_lo TE -min_net_size 2
+dfflibmap -liberty build/deps/gf180.lib
+abc -liberty build/deps/gf180.lib
+splitnets
+clean -purge
+insbuf -buf gf180mcu_fd_sc_mcu7t5v0__buf_1 I Z o:*
+check -assert
+select -assert-none t:$_*
+stat -liberty build/deps/gf180.lib
+write_verilog -noattr -noexpr build/physical/resident.v

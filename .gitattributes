@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.gds binary
+*.png binary
+*.gz binary
+physical/controller.v linguist-generated
+physical/evidence/*.rpt linguist-generated whitespace=-blank-at-eof
+inputs/mcu/waves/*.csv linguist-generated
+physical/pulse/controller.v linguist-generated

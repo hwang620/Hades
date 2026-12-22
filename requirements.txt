@@ -1,0 +1,5 @@
+# Optional tools for Python 3.11-3.13, tested with Python 3.13.
+# The default offline run uses only the Python standard library.
+numpy==2.2.4
+scipy==1.15.3
+klayout==0.30.14
