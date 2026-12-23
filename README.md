@@ -1,7 +1,7 @@
 # Hades on GF180MCU
 
 Hades checks whether a batteryless device has enough energy to complete
-a task before waking the microcontroller.
+a task before waking the microcontroller. We ported Hades to GF180MCU to facilitate open and reproducible research, as the commercial process design kit (PDK) used in the paper is subject to licensing and redistribution restrictions.
 
 <p align="center">
   <a href="physical/pulse/hades.png"><img src="physical/pulse/overview.png" width="320" alt="GF180MCU layout of the sensing frontend, supply guard and admission controller"></a>
