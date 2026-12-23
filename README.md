@@ -130,3 +130,25 @@ and instructions for rebuilding the layout.
 | [sim](sim/) · [scripts](scripts/) | Energy model, trace replay and build tools |
 
 Run `make help` for more targets.
+
+## Acknowledgments
+
+We thank the developers and maintainers of the open-source projects that
+made this port of Hades possible.
+
+We use [Icarus Verilog](https://github.com/steveicarus/iverilog) and
+[Verilator](https://github.com/verilator/verilator) for RTL simulation,
+[MSP430 GCC](https://www.ti.com/tool/MSP430-GCC-OPENSOURCE) to build the
+firmware, and [openMSP430](https://github.com/olgirard/openmsp430) to run
+it in simulation. [NumPy](https://numpy.org/) and [SciPy](https://scipy.org/)
+support waveform analysis and trace processing.
+
+The [GF180MCU PDK](https://gf180mcu-pdk.readthedocs.io/en/latest/) provides
+the device models, [standard cells](THIRD_PARTY.md), and
+[verification rules](https://github.com/fossi-foundation/globalfoundries-pdk-libs-gf180mcu_fd_pv).
+We use [Yosys](https://yosyshq.net/yosys/) for logic synthesis,
+[OpenROAD](https://github.com/The-OpenROAD-Project/OpenROAD) for placement
+and routing, [OpenSTA](https://github.com/parallaxsw/OpenSTA) for timing
+analysis, [KLayout](https://www.klayout.de/) for layout and physical
+verification, and [ngspice](https://ngspice.sourceforge.io/) for circuit
+simulation.
