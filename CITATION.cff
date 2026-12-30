@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the software and the Hades paper relevant to your experiment. BibTeX entries are in CITATION.bib."
+title: "Hades on GF180MCU"
+version: "1.0.0"
+type: software
+authors:
+  - name: Hades contributors
+abstract: >-
+  Functional reproduction of hardware energy admission for intermittent
+  computing on GF180MCU. Includes RTL, transistor simulations, a connected
+  layout and trace-driven comparisons of recurring and mixed workloads.
+license: MIT
+keywords:
+  - intermittent computing
+  - energy harvesting
+  - GF180MCU
+  - hardware energy admission

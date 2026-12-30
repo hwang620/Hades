@@ -1,0 +1,17 @@
+read_liberty -lib -ignore_miss_func build/deps/gf180.lib
+read_verilog -sv rtl/intake_fast.sv rtl/intake.sv rtl/dispatch.sv rtl/substrate.sv
+chparam -set FAST 1 -set PULSE 1 substrate
+synth -top substrate -flatten -noabc
+delete t:$scopeinfo
+clockgate -pos gf180mcu_fd_sc_mcu7t5v0__icgtp_1 E:CLK:Q -tie_lo TE -min_net_size 3
+dfflibmap -liberty build/deps/gf180.lib
+abc -liberty build/deps/gf180.lib
+splitnets
+clean -purge
+hilomap -hicell gf180mcu_fd_sc_mcu7t5v0__tieh Z -locell gf180mcu_fd_sc_mcu7t5v0__tiel ZN
+check -assert
+stat -liberty build/deps/gf180.lib
+write_verilog -noexpr -noattr build/pulse/mapped.v
+design -reset
+read_liberty -ignore_miss_func build/deps/gf180.lib
+write_verilog -noattr build/pulse/cells.v

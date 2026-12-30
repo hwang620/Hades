@@ -1,0 +1,96 @@
+* Hades reference DAC
+.subckt LADDER VDD VSS VL VH TAP BIT0 BIT1 BIT2 BIT3 BIT4 BIT5 BIT6 BIT7 BIT8
+Minv0False inv0 BIT0 VSS VSS nfet_03v3 W=0.5u L=.28u
+Minv0True inv0 BIT0 VDD VDD pfet_03v3 W=1.0u L=.28u
+Ms0_0 out0 BIT0 VH VSS nfet_03v3 W=1.4u L=.28u
+Ms0_1 out0 inv0 VL VSS nfet_03v3 W=1.4u L=.28u
+Minv1False inv1 BIT1 VSS VSS nfet_03v3 W=0.5u L=.28u
+Minv1True inv1 BIT1 VDD VDD pfet_03v3 W=1.0u L=.28u
+Ms1_0 out1 BIT1 VH VSS nfet_03v3 W=1.4u L=.28u
+Ms1_1 out1 inv1 VL VSS nfet_03v3 W=1.4u L=.28u
+Minv2False inv2 BIT2 VSS VSS nfet_03v3 W=0.5u L=.28u
+Minv2True inv2 BIT2 VDD VDD pfet_03v3 W=1.0u L=.28u
+Ms2_0 out2 BIT2 VH VSS nfet_03v3 W=1.4u L=.28u
+Ms2_1 out2 inv2 VL VSS nfet_03v3 W=1.4u L=.28u
+Minv3False inv3 BIT3 VSS VSS nfet_03v3 W=0.5u L=.28u
+Minv3True inv3 BIT3 VDD VDD pfet_03v3 W=1.0u L=.28u
+Ms3_0 out3 BIT3 VH VSS nfet_03v3 W=1.4u L=.28u
+Ms3_1 out3 inv3 VL VSS nfet_03v3 W=1.4u L=.28u
+Minv4False inv4 BIT4 VSS VSS nfet_03v3 W=0.5u L=.28u
+Minv4True inv4 BIT4 VDD VDD pfet_03v3 W=1.0u L=.28u
+Ms4_0 out4 BIT4 VH VSS nfet_03v3 W=1.4u L=.28u
+Ms4_1 out4 inv4 VL VSS nfet_03v3 W=1.4u L=.28u
+Minv5False inv5 BIT5 VSS VSS nfet_03v3 W=0.5u L=.28u
+Minv5True inv5 BIT5 VDD VDD pfet_03v3 W=1.0u L=.28u
+Ms5_0 out5 BIT5 VH VSS nfet_03v3 W=1.4u L=.28u
+Ms5_1 out5 inv5 VL VSS nfet_03v3 W=1.4u L=.28u
+Minv6False inv6 BIT6 VSS VSS nfet_03v3 W=0.5u L=.28u
+Minv6True inv6 BIT6 VDD VDD pfet_03v3 W=1.0u L=.28u
+Ms6_0 out6 BIT6 VH VSS nfet_03v3 W=1.4u L=.28u
+Ms6_1 out6 inv6 VL VSS nfet_03v3 W=1.4u L=.28u
+Minv7False inv7 BIT7 VSS VSS nfet_03v3 W=0.5u L=.28u
+Minv7True inv7 BIT7 VDD VDD pfet_03v3 W=1.0u L=.28u
+Ms7_0 out7 BIT7 VH VSS nfet_03v3 W=1.4u L=.28u
+Ms7_1 out7 inv7 VL VSS nfet_03v3 W=1.4u L=.28u
+Minv8False inv8 BIT8 VSS VSS nfet_03v3 W=0.5u L=.28u
+Minv8True inv8 BIT8 VDD VDD pfet_03v3 W=1.0u L=.28u
+Ms8_0 out8 BIT8 VH VSS nfet_03v3 W=1.4u L=.28u
+Ms8_1 out8 inv8 VL VSS nfet_03v3 W=1.4u L=.28u
+Rs0_0 VL s0_0 VSS ppolyf_u_3k W=1u L=18u
+Rs0_1 s0_0 s0_1 VSS ppolyf_u_3k W=1u L=18u
+Rs0_2 s0_1 s0_2 VSS ppolyf_u_3k W=1u L=18u
+Rs0_3 s0_2 j0 VSS ppolyf_u_3k W=1u L=18u
+Rb0_0 j0 b0_0 VSS ppolyf_u_3k W=1.01u L=18u
+Rb0_1 b0_0 b0_1 VSS ppolyf_u_3k W=1.01u L=18u
+Rb0_2 b0_1 b0_2 VSS ppolyf_u_3k W=1.01u L=18u
+Rb0_3 b0_2 out0 VSS ppolyf_u_3k W=1.01u L=18u
+Rs1_0 j0 s1_0 VSS ppolyf_u_3k W=1u L=18u
+Rs1_1 s1_0 j1 VSS ppolyf_u_3k W=1u L=18u
+Rb1_0 j1 b1_0 VSS ppolyf_u_3k W=1.01u L=18u
+Rb1_1 b1_0 b1_1 VSS ppolyf_u_3k W=1.01u L=18u
+Rb1_2 b1_1 b1_2 VSS ppolyf_u_3k W=1.01u L=18u
+Rb1_3 b1_2 out1 VSS ppolyf_u_3k W=1.01u L=18u
+Rs2_0 j1 s2_0 VSS ppolyf_u_3k W=1u L=18u
+Rs2_1 s2_0 j2 VSS ppolyf_u_3k W=1u L=18u
+Rb2_0 j2 b2_0 VSS ppolyf_u_3k W=1.01u L=18u
+Rb2_1 b2_0 b2_1 VSS ppolyf_u_3k W=1.01u L=18u
+Rb2_2 b2_1 b2_2 VSS ppolyf_u_3k W=1.01u L=18u
+Rb2_3 b2_2 out2 VSS ppolyf_u_3k W=1.01u L=18u
+Rs3_0 j2 s3_0 VSS ppolyf_u_3k W=1u L=18u
+Rs3_1 s3_0 j3 VSS ppolyf_u_3k W=1u L=18u
+Rb3_0 j3 b3_0 VSS ppolyf_u_3k W=1.01u L=18u
+Rb3_1 b3_0 b3_1 VSS ppolyf_u_3k W=1.01u L=18u
+Rb3_2 b3_1 b3_2 VSS ppolyf_u_3k W=1.01u L=18u
+Rb3_3 b3_2 out3 VSS ppolyf_u_3k W=1.01u L=18u
+Rs4_0 j3 s4_0 VSS ppolyf_u_3k W=1u L=18u
+Rs4_1 s4_0 j4 VSS ppolyf_u_3k W=1u L=18u
+Rb4_0 j4 b4_0 VSS ppolyf_u_3k W=1.01u L=18u
+Rb4_1 b4_0 b4_1 VSS ppolyf_u_3k W=1.01u L=18u
+Rb4_2 b4_1 b4_2 VSS ppolyf_u_3k W=1.01u L=18u
+Rb4_3 b4_2 out4 VSS ppolyf_u_3k W=1.01u L=18u
+Rs5_0 j4 s5_0 VSS ppolyf_u_3k W=1u L=18u
+Rs5_1 s5_0 j5 VSS ppolyf_u_3k W=1u L=18u
+Rb5_0 j5 b5_0 VSS ppolyf_u_3k W=1.01u L=18u
+Rb5_1 b5_0 b5_1 VSS ppolyf_u_3k W=1.01u L=18u
+Rb5_2 b5_1 b5_2 VSS ppolyf_u_3k W=1.01u L=18u
+Rb5_3 b5_2 out5 VSS ppolyf_u_3k W=1.01u L=18u
+Rs6_0 j5 s6_0 VSS ppolyf_u_3k W=1u L=18u
+Rs6_1 s6_0 j6 VSS ppolyf_u_3k W=1u L=18u
+Rb6_0 j6 b6_0 VSS ppolyf_u_3k W=1.01u L=18u
+Rb6_1 b6_0 b6_1 VSS ppolyf_u_3k W=1.01u L=18u
+Rb6_2 b6_1 b6_2 VSS ppolyf_u_3k W=1.01u L=18u
+Rb6_3 b6_2 out6 VSS ppolyf_u_3k W=1.01u L=18u
+Rs7_0 j6 s7_0 VSS ppolyf_u_3k W=1u L=18u
+Rs7_1 s7_0 j7 VSS ppolyf_u_3k W=1u L=18u
+Rb7_0 j7 b7_0 VSS ppolyf_u_3k W=1.01u L=18u
+Rb7_1 b7_0 b7_1 VSS ppolyf_u_3k W=1.01u L=18u
+Rb7_2 b7_1 b7_2 VSS ppolyf_u_3k W=1.01u L=18u
+Rb7_3 b7_2 out7 VSS ppolyf_u_3k W=1.01u L=18u
+Rs8_0 j7 s8_0 VSS ppolyf_u_3k W=1u L=18u
+Rs8_1 s8_0 TAP VSS ppolyf_u_3k W=1u L=18u
+Rb8_0 TAP b8_0 VSS ppolyf_u_3k W=1.01u L=18u
+Rb8_1 b8_0 b8_1 VSS ppolyf_u_3k W=1.01u L=18u
+Rb8_2 b8_1 b8_2 VSS ppolyf_u_3k W=1.01u L=18u
+Rb8_3 b8_2 out8 VSS ppolyf_u_3k W=1.01u L=18u
+.ends LADDER
+.end

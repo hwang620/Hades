@@ -1,0 +1,23 @@
+name: Hades hardware tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential python3 iverilog verilator
+      - name: Test RTL and routed gates
+        run: make test build/replay bank-test
+      - name: Verify a clean source tree
+        run: git diff --exit-code

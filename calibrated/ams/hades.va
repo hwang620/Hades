@@ -1,0 +1,125 @@
+`include "disciplines.vams"
+
+// A row of the RTL-controlled one-hot crossbar, encoded as a port
+// number (zero opens the path). The four source inputs are in microwatts.
+module hades_bank(b, sel, solar, rf, kinetic, thermal, harvest);
+    inout b;
+    input sel, solar, rf, kinetic, thermal;
+    output harvest;
+    electrical b, sel, solar, rf, kinetic, thermal, harvest;
+    parameter real cap=11.75u, series_r=0, bias=0.45, divider=2.25e9;
+    real charging;
+    analog function real path;
+        input bval,voc,p,r;
+        real bval,voc,p,r,g;
+        begin
+            g=p*1e-6/(voc*voc);
+            path=max(0.0,voc-bval)*g/(1.0+r*g);
+        end
+    endfunction
+    analog begin
+        charging=0;
+        if (V(sel)>3.5) charging=path(V(b),3.40,V(thermal),series_r);
+        else if (V(sel)>2.5) charging=path(V(b),3.25,V(kinetic),series_r);
+        else if (V(sel)>1.5) charging=path(V(b),3.50,V(rf),series_r);
+        else if (V(sel)>0.5) charging=path(V(b),3.70,V(solar),series_r);
+        I(b) <+ cap*ddt(V(b)) + (V(b)-bias)/divider - charging;
+        I(harvest) <+ V(harvest) - charging;
+    end
+endmodule
+
+// Four independent reverse-blocking paths. Solve the storage-side
+// constant-power equation for the active subset at each Newton evaluation.
+module hades_supply(b0,b1,b2,b3,power,bus);
+    inout b0,b1,b2,b3;
+    input power;
+    output bus;
+    electrical b0,b1,b2,b3,power,bus;
+    parameter real r0=2, r1=4.5, r2=9.5, r3=18.5, vf=0.010;
+    real u;
+    analog function real rail;
+        input x0,x1,x2,x3,p,last;
+        real x0,x1,x2,x3,p,last,a,b,c,d,den;
+        begin
+            a=(x0>last+vf) ? x0/r0 : 0;
+            b=(x1>last+vf) ? x1/r1 : 0;
+            c=(x2>last+vf) ? x2/r2 : 0;
+            d=(x3>last+vf) ? x3/r3 : 0;
+            den=a+b+c+d;
+            rail=den>0 ? (a*x0+b*x1+c*x2+d*x3-p)/den-vf : last;
+        end
+    endfunction
+    analog begin
+        u=0;
+        u=rail(V(b0),V(b1),V(b2),V(b3),V(power),u);
+        u=rail(V(b0),V(b1),V(b2),V(b3),V(power),u);
+        u=rail(V(b0),V(b1),V(b2),V(b3),V(power),u);
+        u=rail(V(b0),V(b1),V(b2),V(b3),V(power),u);
+        I(bus) <+ V(bus)-u;
+        I(b0) <+ max(0.0,V(b0)-vf-u)/r0;
+        I(b1) <+ max(0.0,V(b1)-vf-u)/r1;
+        I(b2) <+ max(0.0,V(b2)-vf-u)/r2;
+        I(b3) <+ max(0.0,V(b3)-vf-u)/r3;
+    end
+endmodule
+
+// One continuous GF180 branch. The four currents sum at the same node.
+module hades_branch(b,sum);
+    input b;
+    inout sum;
+    electrical b,sum;
+    parameter real a1=0,a2=0,a3=0,a4=0,a5=0,a6=0,a7=0;
+    real x,drop;
+    analog begin
+        x=V(b)*V(b)-2.25;
+        drop=x*(a1+x*(a2+x*(a3+x*(a4+x*(a5+x*(a6+x*a7))))));
+        I(sum) <+ drop;
+    end
+endmodule
+
+// The tap voltage and offset use the same bias convention as the DC sweep.
+// A first-order output pole models the two measured propagation delays.
+module hades_sense(sum,tap,ready);
+    inout sum,ready;
+    input tap;
+    electrical sum,tap,ready;
+    parameter real base=1.3, offset=0, rise=1u, fall=1u;
+    parameter real hysteresis=0;
+    real target,tau,feedback;
+    analog begin
+        I(sum) <+ V(sum)-base;
+        feedback=hysteresis*max(0.0,min(1.0,(V(ready)-0.33)/2.64));
+        target=1.65*(1+tanh((V(tap)-V(sum)-offset+feedback)/2u));
+        tau=(target>V(ready)) ? rise : fall;
+        I(ready) <+ (V(ready)-target)/tau*1p + 1p*ddt(V(ready));
+    end
+endmodule
+
+// Native common-rail policies. External switches select the equivalent
+// capacitance. The charging path shares one ESR among connected sources.
+module hades_pool(b,solar,rf,kinetic,thermal,stage,draw,harvest);
+    inout b;
+    input solar,rf,kinetic,thermal,stage,draw;
+    output harvest;
+    electrical b,solar,rf,kinetic,thermal,stage,draw,harvest;
+    parameter real series_r=2,cap=47u;
+    real a,c,d,e,current;
+    analog function real conductance;
+        input v,p,u,hi,st;
+        real v,p,u,hi,st,top;
+        begin
+            top=(st>0.5) ? u : hi*(u-0.05*(u-v));
+            conductance=(v<top) ? p*1e-6/(u*u) : 0;
+        end
+    endfunction
+    analog begin
+        a=conductance(V(b),V(solar),3.70,0.86,V(stage));
+        c=conductance(V(b),V(rf),3.50,0.84,V(stage));
+        d=conductance(V(b),V(kinetic),3.25,0.76,V(stage));
+        e=conductance(V(b),V(thermal),3.40,0.80,V(stage));
+        current=(a*(3.70-V(b))+c*(3.50-V(b))+d*(3.25-V(b))+e*(3.40-V(b)))/
+                (1+series_r*(a+c+d+e));
+        I(b) <+ cap*ddt(V(b))+V(draw)/max(1u,V(b))-current;
+        I(harvest) <+ V(harvest)-current;
+    end
+endmodule

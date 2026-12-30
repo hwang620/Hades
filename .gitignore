@@ -1,0 +1,17 @@
+/build/
+.venv/
+__pycache__/
+*.py[cod]
+*.vcd
+*.fst
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db
+
+/inputs/
+/results/
+*.csv
+*.raw
+*.zip

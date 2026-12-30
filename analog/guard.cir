@@ -1,0 +1,44 @@
+Hades | six sampled guards with one NAND SR latch per comparator
+.include design.ngspice
+.param sw_stat_global=0 sw_stat_mismatch=0
+.lib sm141064.ngspice typical
+.temp 25
+.option method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 num_threads=1 trtol=.001
+
+* The six rows share identical drawn junction geometry.
+.subckt sample dd ck a b q
+M1 dd qb qa dd pmos_3p3 L=0.28U W=0.22U AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+M2 dd qa qb dd pmos_3p3 L=0.28U W=0.22U AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+M3 dd ck x dd pmos_3p3 L=0.28U W=0.22U AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+M4 dd ck y dd pmos_3p3 L=0.28U W=0.22U AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+M5 dd ck qa dd pmos_3p3 L=0.28U W=0.22U AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+M6 dd ck qb dd pmos_3p3 L=0.28U W=0.22U AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+M7 dd qa q dd pmos_3p3 L=0.28U W=0.22U AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+M8 dd qn q dd pmos_3p3 L=0.28U W=0.22U AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+M9 dd qb qn dd pmos_3p3 L=0.28U W=0.22U AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+M10 dd q qn dd pmos_3p3 L=0.28U W=0.22U AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+M11 0 ck tail 0 nmos_3p3 L=0.28U W=0.22U AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+M12 tail a x 0 nmos_3p3 L=0.28U W=0.22U AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+M13 tail b y 0 nmos_3p3 L=0.28U W=0.22U AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+M14 x qb qa 0 nmos_3p3 L=0.28U W=0.22U AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+M15 y qa qb 0 nmos_3p3 L=0.28U W=0.22U AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+M16 u qn q 0 nmos_3p3 L=0.28U W=0.22U AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+M17 0 qa u 0 nmos_3p3 L=0.28U W=0.22U AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+M18 v q qn 0 nmos_3p3 L=0.28U W=0.22U AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+M19 0 qb v 0 nmos_3p3 L=0.28U W=0.22U AS=0.1956P AD=0.1956P PS=2.04U PD=2.04U
+.ends sample
+
+X0 VDD CK HI0 BUS Q0 sample
+X1 VDD CK HI1 BUS Q1 sample
+X2 VDD CK HI2 BUS Q2 sample
+X3 VDD CK HI3 BUS Q3 sample
+X4 VDD CK BACKUP CTRL_REF Q4 sample
+X5 VDD CK BACKUP POR_REF Q5 sample
+VDD VDD 0 3.3
+VCK CK 0 pwl(0 0 2n 0 2.15n 3.3 9.85n 3.3 10n 0 22n 0 22.15n 3.3 29.85n 3.3 30n 0)
+C0 Q0 0 20f
+C1 Q1 0 20f
+C2 Q2 0 20f
+C3 Q3 0 20f
+C4 Q4 0 20f
+C5 Q5 0 20f

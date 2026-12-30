@@ -1,0 +1,15 @@
+read_liberty -lib -ignore_miss_func build/deps/gf180.lib
+read_verilog -Ibuild/firmware/core build/firmware/core/omsp_*.v build/firmware/core/openMSP430.v
+hierarchy -top openMSP430
+synth -top openMSP430 -flatten -noabc
+delete t:$scopeinfo
+dfflibmap -liberty build/deps/gf180.lib
+abc -liberty build/deps/gf180.lib
+clean -purge
+check -assert
+stat -liberty build/deps/gf180.lib
+rename openMSP430 mapped_core
+write_verilog -noexpr -noattr build/power/core.v
+design -reset
+read_liberty -ignore_miss_func build/deps/gf180.lib
+write_verilog -noattr build/power/cells.v

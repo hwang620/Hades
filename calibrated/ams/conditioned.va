@@ -1,0 +1,51 @@
+// DC output port at the crossbar. Inputs are short-circuit photocurrent,
+// enabled RF and vibration current limits, and TEG charge current (A).
+module hades_conditioned(b,sel,pv,rf,kin,teg,harvest);
+    input b,sel,pv,rf,kin,teg;
+    output harvest;
+    electrical b,sel,pv,rf,kin,teg,harvest;
+    parameter real series_r=2;
+    real x,c,ilim;
+    analog begin
+        x=max(0.0,V(b));
+        ilim=0;
+        if(V(sel)>3.5) ilim=V(teg);
+        else if(V(sel)>2.5) ilim=V(kin);
+        else if(V(sel)>1.5) ilim=V(rf);
+        else if(V(sel)>0.5) begin
+            // AM-1816, shunt plus exponential diode, load-line correction.
+            c=x+series_r*max(0.0,V(pv)-1.35u*x);
+            ilim=V(pv)-1.35u*c-90u*(exp((c-5)/0.245)-exp(-5/0.245));
+        end
+        I(harvest) <+ V(harvest)-max(0.0,min(ilim,(3.3-x)/series_r));
+    end
+endmodule
+
+// Direct ports. RF is a rectifier with a current plateau up to its
+// rated load point, then linear rolloff. Kinetic uses the bridge load
+// line. Bank ESR and switch resistance belong to the same series path.
+module hades_direct(b,sel,pv,rf,kin,teg,harvest);
+    input b,sel,pv,rf,kin,teg;
+    output harvest;
+    electrical b,sel,pv,rf,kin,teg,harvest;
+    parameter real series_r=2, pv_top=3.3, rf_top=1.8;
+    real x,c,ilim,top,r;
+    analog begin
+        x=max(0.0,V(b));
+        ilim=0;
+        top=3.3;
+        if(V(sel)>3.5) ilim=V(teg);
+        else if(V(sel)>2.5) begin
+            r=13.2*13.2/(4*263u);
+            ilim=(V(kin)-x)/(r+series_r);
+        end else if(V(sel)>1.5) begin
+            top=rf_top;
+            ilim=min(V(rf),V(rf)*(top-x)/(top/3+series_r*V(rf)));
+        end else if(V(sel)>0.5) begin
+            top=pv_top;
+            c=x+series_r*max(0.0,V(pv)-1.35u*x);
+            ilim=V(pv)-1.35u*c-90u*(exp((c-5)/0.245)-exp(-5/0.245));
+        end
+        I(harvest) <+ V(harvest)-max(0.0,min(ilim,(top-x)/series_r));
+    end
+endmodule
